@@ -393,6 +393,8 @@ en:{
 
 let L = "fr";
 try{ const s=localStorage.getItem("usap-lang"); if(s==="en"||s==="fr") L=s; }catch(e){}
+/* ?lang=en|fr dans l'URL (lien depuis usathleticperformance.com) : prioritaire sur le choix mémorisé */
+try{ const q=new URLSearchParams(location.search).get("lang"); if(q==="en"||q==="fr") L=q; }catch(e){}
 const t = k => T[L][k];
 
 const $ = s => document.querySelector(s);
